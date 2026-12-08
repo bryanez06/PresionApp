@@ -1,6 +1,6 @@
 // Keeps the app shell on the phone so it opens fast and works without internet.
 // Bump VERSION whenever you change any file, so phones pick up the update.
-var VERSION = 'salud-abuelo-v1';
+var VERSION = 'salud-abuelo-v2';
 var SHELL = [
   './', 'index.html', 'app.js', 'rules.js', 'config.js', 'manifest.json',
   'icons/icon-192.png', 'icons/icon-512.png',

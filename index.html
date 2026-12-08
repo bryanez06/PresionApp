@@ -153,6 +153,15 @@ textarea.inp{height:auto;min-height:84px;padding:10px 14px;resize:vertical;line-
 .addrow .inp{flex:1;min-width:0}
 .sectionhint{font-size:16px;color:var(--muted);margin:-4px 0 6px}
 
+/* person switcher */
+.pbar{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}
+.pbar::-webkit-scrollbar{display:none}
+.pchip{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-family:var(--head);font-weight:600;font-size:17px;cursor:pointer}
+.pchip .pini{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
+.pchip.on{background:#fff;color:var(--teal);border-color:#fff}
+.pchip:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
+.ico.amber{background:var(--amber-icon);color:var(--amber)}
+
 /* nav */
 nav{position:sticky;bottom:0;background:#fff;box-shadow:0 -2px 12px rgba(12,40,48,.06);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
 nav button{border:0;background:none;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:15px;cursor:pointer}

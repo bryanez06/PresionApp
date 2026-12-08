@@ -14,7 +14,10 @@
     dias_baja_seguidos: 3,
     sintomas_peligro: 'Mareado',
     alerta_presion_baja: true, alerta_baja_con_sintoma: true, alerta_dias_seguidos: true,
-    alerta_presion_alta: true, alerta_presion_muy_alta: true, alerta_pulso: true, alerta_oxigeno: true
+    alerta_presion_alta: true, alerta_presion_muy_alta: true, alerta_pulso: true, alerta_oxigeno: true,
+    temperatura_baja: 35.5, temperatura_alta: 38, temperatura_muy_alta: 39.5,
+    azucar_muy_baja: 54, azucar_baja: 70, azucar_alta: 180, azucar_muy_alta: 300,
+    alerta_temperatura: true, alerta_azucar: true
   };
 
   function cfg(s) {
@@ -102,6 +105,19 @@
     if (has(r.pulso) && s.alerta_pulso) {
       if (r.pulso < s.pulso_bajo) items.push({ level: 'amarilla', title: 'Pulso bajo', text: AGAIN + 'bajo, avísele al médico.' });
       else if (r.pulso > s.pulso_alto) items.push({ level: 'amarilla', title: 'Pulso alto', text: AGAIN + 'alto, avísele al médico.' });
+    }
+
+    if (has(r.temperatura) && s.alerta_temperatura) {
+      if (r.temperatura >= s.temperatura_muy_alta) items.push({ level: 'roja', title: 'Fiebre alta', text: 'Llame al médico ahora.' });
+      else if (r.temperatura >= s.temperatura_alta) items.push({ level: 'amarilla', title: 'Tiene fiebre', text: AGAIN + 'alta, avísele al médico.' });
+      else if (r.temperatura < s.temperatura_baja) items.push({ level: 'amarilla', title: 'Temperatura baja', text: AGAIN + 'baja, avísele al médico.' });
+    }
+
+    if (has(r.azucar) && s.alerta_azucar) {
+      if (r.azucar < s.azucar_muy_baja) items.push({ level: 'roja', title: 'Azúcar muy baja', text: 'Llame al médico ahora.' });
+      else if (r.azucar >= s.azucar_muy_alta) items.push({ level: 'roja', title: 'Azúcar muy alta', text: 'Llame al médico ahora.' });
+      else if (r.azucar < s.azucar_baja) items.push({ level: 'amarilla', title: 'Azúcar baja', text: AGAIN + 'baja, avísele al médico.' });
+      else if (r.azucar >= s.azucar_alta) items.push({ level: 'amarilla', title: 'Azúcar alta', text: AGAIN + 'alta, avísele al médico.' });
     }
 
     if (low && lowStreak((history || []).concat([r]), s, r.fecha)) {
