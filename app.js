@@ -70,7 +70,7 @@
     return S.pid;
   }
   function person(id) { id = id || pid(); return people().filter(function (p) { return p.id === id; })[0] || { id: id, nombre: '', mide: ['presion', 'pulso', 'oxigeno'] }; }
-  var PCOLORS = ['#0B6670', '#B3264A', '#5B3FA6', '#1F5FAF', '#8A4B00', '#17643A'];
+  var PCOLORS = ['#1A4C81', '#B3264A', '#5B3FA6', '#1F5FAF', '#8A4B00', '#17643A'];
   function pcolor(id) { var i = people().map(function (p) { return p.id; }).indexOf(id || pid()); return PCOLORS[(i < 0 ? 0 : i) % PCOLORS.length]; }
   function mide(id) { var m = person(id).mide || []; return ORDER.filter(function (k) { return m.indexOf(k) >= 0; }); }
   function prof(id) { return ((S.data && S.data.profiles) || {})[id || pid()] || {}; }
@@ -250,14 +250,25 @@
   }
 
   /* ----- Person switcher (shown in the header of the 4 main tabs) ----- */
+  var PBAR_MAX = 4; // people shown before "Ver más"
   function personBar() {
     var list = people();
     if (list.length < 2) return '';
-    return '<div class="pbar" role="tablist" aria-label="Persona">' + list.map(function (p) {
-      var on = p.id === pid();
+    var sel = pid(), extra = 0;
+    if (!S.pmore && list.length > PBAR_MAX) {
+      var shown = list.slice(0, PBAR_MAX);
+      if (!shown.some(function (p) { return p.id === sel; })) shown[PBAR_MAX - 1] = person(sel);
+      extra = list.length - PBAR_MAX;
+      list = shown;
+    }
+    var out = list.map(function (p) {
+      var on = p.id === sel;
       return '<button type="button" role="tab" aria-selected="' + on + '" class="pchip' + (on ? ' on' : '') + '" data-act="person" data-id="' + esc(p.id) + '">' +
-        '<span class="pini" aria-hidden="true" style="background:' + pcolor(p.id) + ';color:#fff">' + esc(p.nombre.charAt(0).toUpperCase()) + '</span>' + esc(p.nombre) + '</button>';
-    }).join('') + '</div>';
+        (on ? svg(P.check, 20, 3.2, '#1A4C81') : '') + esc(p.nombre) + '</button>';
+    }).join('');
+    if (extra) out += '<button type="button" class="pchip more" data-act="pmore" data-v="1">Ver más (+' + extra + ')</button>';
+    else if (S.pmore && people().length > PBAR_MAX) out += '<button type="button" class="pchip more" data-act="pmore" data-v="0">Ver menos</button>';
+    return '<div class="pbar" role="tablist" aria-label="Persona">' + out + '</div>';
   }
 
   function mIcon(key) {
@@ -288,8 +299,10 @@
     var h = new Date().getHours();
     var hello = h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
     var name = p.nombre || 'Abuelo';
-    var out = '<header class="top tall"><div class="row"><div class="avatar" aria-hidden="true" style="color:' + pcolor() + '">' + esc(name.charAt(0).toUpperCase()) + '</div>' +
-      '<div><div class="sub">' + hello + '</div><h1>' + esc(name) + '</h1></div></div>' + personBar() + '</header><main class="body lift">';
+    var bar = personBar();
+    var out = '<header class="top tall"><h1 class="hello">' + hello + (S.user ? ' <span>' + esc(S.user) + '</span>' : '') + '</h1>' +
+      (bar ? '<div class="ptitle">Dar seguimiento a:</div>' + bar : '<div class="ptitle">Siguiendo a: <strong style="color:#fff">' + esc(name) + '</strong></div>') +
+      '</header><main class="body lift">';
 
     if (rs.length) {
       out += '<section class="card lg" aria-label="Últimas mediciones">';
@@ -322,7 +335,7 @@
     }
     out += pendingBanner();
 
-    out += '<button type="button" class="btn primary" data-act="add" style="min-height:72px"><span class="plus">' + svg(P.plus, 22, 3.5, '#0B6670') + '</span>Anotar medición</button>';
+    out += '<button type="button" class="btn primary" data-act="add" style="min-height:72px"><span class="plus">' + svg(P.plus, 22, 3.5, '#1A4C81') + '</span>Anotar medición</button>';
     out += medsCard();
 
     var em = contact('Emergencia');
@@ -364,7 +377,7 @@
       return '<polyline points="' + p.join(' ') + '" stroke="' + color + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
     }
     return '<div class="row" style="gap:10px"><svg role="img" aria-label="Presión de los últimos 7 días" viewBox="0 0 ' + W + ' ' + H + '" style="flex:1;height:44px" preserveAspectRatio="none">' +
-      line('down', '#8CC3C8') + line('up', '#0B6670') + '</svg><div class="muted small" style="width:64px">Últimos 7 días</div></div>';
+      line('down', '#8CC3C8') + line('up', '#1A4C81') + '</svg><div class="muted small" style="width:64px">Últimos 7 días</div></div>';
   }
 
   function dosesToday() {
@@ -417,7 +430,7 @@
     function small(key, field) {
       var m = MEASURES[key];
       return '<label class="card f" style="color:var(--ink)"><span class="row h" style="gap:8px;font-size:18px">' +
-        svg(mIcon(key), 22, 2.5, { pink: '#B3264A', blue: '#1F5FAF', amber: '#8A4B00', purple: '#5B3FA6', teal: '#0B6670' }[m.color]) + m.label +
+        svg(mIcon(key), 22, 2.5, { pink: '#B3264A', blue: '#1F5FAF', amber: '#8A4B00', purple: '#5B3FA6', teal: '#1A4C81' }[m.color]) + m.label +
         (m.unit ? '<span class="muted" style="font-family:var(--body);font-weight:400;font-size:15px">' + m.unit + '</span>' : '') + '</span>' + num(field, m.label, f[field]) + '</label>';
     }
     var out = backHeader('Nueva medición', p.nombre + ' · ' + fmtWhen(new Date())) + '<main class="body">';
@@ -615,7 +628,7 @@
     var labels = [0, 7, 13].map(function (i) {
       return '<text x="' + x(i).toFixed(1) + '" y="' + (H - 4) + '" font-size="12" fill="#4B5A66" text-anchor="' + (i === 0 ? 'start' : i === 13 ? 'end' : 'middle') + '">' + esc(fmtShort(days[i].d)) + '</text>';
     }).join('');
-    var upColor = kUp === 'azucar' ? '#5B3FA6' : '#0B6670';
+    var upColor = kUp === 'azucar' ? '#5B3FA6' : '#1A4C81';
     return '<svg role="img" aria-label="Gráfica de 14 días" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">' + ticks + labels +
       (kDown ? line('down', '#8CC3C8') : '') + line('up', upColor) + '</svg>' +
       '<div class="row small muted" style="gap:16px;margin-top:4px"><span class="row" style="gap:6px"><span style="width:16px;height:4px;border-radius:2px;background:' + upColor + '"></span>' + names[0] + '</span>' +
@@ -1334,8 +1347,10 @@
     sharePdf: function () { runReport('sharePdf'); },
     editProfile: function () { startEdit(false); },
     addPerson: function () { startEdit(true); },
+    pmore: function (el) { S.pmore = el.getAttribute('data-v') === '1'; render(); },
     person: function (el) {
       S.pid = el.getAttribute('data-id');
+      S.pmore = false;
       store.set(LS.person, S.pid);
       render();
     },

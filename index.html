@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B6670">
+<meta name="theme-color" content="#1A4C81">
 <title>Salud Abuelo</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
@@ -15,7 +15,7 @@
 @font-face{font-family:"Lexend";src:url(fonts/lexend-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
-  --teal:#0B6670;--teal-dark:#084E56;--teal-soft:#D6ECEE;--teal-tint:#E8F4F5;--on-teal:#D3EBED;
+  --teal:#1A4C81;--teal-dark:#123860;--teal-soft:#DCE6F2;--teal-tint:#EDF2F9;--on-teal:#D5E2F0;--accent:#7FE0DA;--chip:#8EE6E0;
   --bg:#F2F5F4;--card:#FFFFFF;--ink:#15212B;--muted:#4B5A66;--faint:#8A97A2;--line:#E4EAEC;--field:#F7F9F9;--field-line:#B9C4CC;
   --green:#17643A;--green-soft:#E1F3E6;--amber:#8A4B00;--amber-ink:#7A4200;--amber-soft:#FFF3DF;--amber-icon:#FBE2B8;
   --red:#C0352B;--red-ink:#A12A21;--red-soft:#FCE9E7;--pink:#B3264A;--pink-soft:#FCE8EC;--blue:#1F5FAF;--blue-soft:#E3EEFB;--purple:#5B3FA6;--purple-soft:#EDE7FA;
@@ -34,7 +34,7 @@ a{color:var(--teal)}
 .hidden{display:none!important}
 
 /* headers */
-.top{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 30px 30px}
+.top{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 56px 56px}
 .top.tall{padding-bottom:76px}
 .top.red{background:var(--red)}
 .top.amber{background:#B86A00}
@@ -154,11 +154,14 @@ textarea.inp{height:auto;min-height:84px;padding:10px 14px;resize:vertical;line-
 .sectionhint{font-size:16px;color:var(--muted);margin:-4px 0 6px}
 
 /* person switcher */
-.pbar{display:flex;gap:8px;overflow-x:auto;margin-top:14px;padding-bottom:2px;scrollbar-width:none}
-.pbar::-webkit-scrollbar{display:none}
-.pchip{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px 0 6px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-family:var(--head);font-weight:600;font-size:17px;cursor:pointer}
-.pchip .pini{width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center}
-.pchip.on{background:#fff;color:var(--teal);border-color:#fff}
+.hello{margin:0;font-family:var(--head);font-weight:600;font-size:26px;line-height:1.2}
+.hello span{color:var(--accent)}
+.ptitle{font-weight:700;font-size:17px;color:var(--on-teal);margin:18px 0 10px}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ptitle+.pbar{margin-top:0}
+.pchip{min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--chip);color:var(--teal);font-family:var(--head);font-weight:600;font-size:17px;cursor:pointer;white-space:nowrap}
+.pchip.on{background:#fff;min-height:54px;font-size:20px;padding:0 20px 0 14px;display:inline-flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.pchip.more{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6);font-size:16px}
 .pchip:focus-visible{outline:3px solid #FFD27A;outline-offset:2px}
 .ico.amber{background:var(--amber-icon);color:var(--amber)}
 
